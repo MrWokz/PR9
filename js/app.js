@@ -25,3 +25,8 @@ const scientificMath = {
     sqrt: (x) => Math.sqrt(x),
     pow: (x, y) => Math.pow(x, y)
 };
+const trigMath = {
+    sin: (x) => Math.sin(x),
+    cos: (x) => Math.cos(x),
+    tan: (x) => Math.tan(x)
+};
