@@ -45,3 +45,10 @@ button {
 button:hover {
     background-color: #d0d0d0;
 }
+body.dark-theme {
+    background-color: #1e1e24;
+    color: #ffffff;
+}
+body.dark-theme #calculator {
+    background-color: #2a2a35;
+}
