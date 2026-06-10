@@ -1,3 +1,23 @@
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('Калькулятор ініціалізовано. Базова структура готова!');
-});
+    const display = document.getElementById('display');
+    const buttons = document.getElementById('buttons');
+
+    buttons.addEventListener('click', (e) => {
+        if (!e.target.classList.contains('btn')) return;
+
+        const value = e.target.innerText;
+
+        if (value === 'C') {
+            display.innerText = '0';
+        } else if (value === '=') {
+            // Логіку обчислення додамо в наступних гілках фіч
+            display.innerText = 'Calculated';
+        } else {
+            if (display.innerText === '0') {
+                display.innerText = value;
+            } else {
+                display.innerText += value;
+            }
+        }
+    });
+});git add js/app.js
