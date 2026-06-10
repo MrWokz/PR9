@@ -2,6 +2,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const display = document.getElementById('display');
     const buttons = document.getElementById('buttons');
 
+    // Базова функція обчислень
+    function calculate(expression) {
+        if (!expression || expression.trim() === '') return 0;
+        try {
+            return eval(expression);
+        } catch (error) {
+            return 'Error';
+        }
+    }
+
     buttons.addEventListener('click', (e) => {
         if (!e.target.classList.contains('btn')) return;
 
@@ -10,10 +20,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (value === 'C') {
             display.innerText = '0';
         } else if (value === '=') {
-            // Логіку обчислення додамо в наступних гілках фіч
-            display.innerText = 'Calculated';
+            display.innerText = calculate(display.innerText);
         } else {
-            if (display.innerText === '0') {
+            if (display.innerText === '0' || display.innerText === 'Error') {
                 display.innerText = value;
             } else {
                 display.innerText += value;
@@ -21,12 +30,3 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
-const scientificMath = {
-    sqrt: (x) => Math.sqrt(x),
-    pow: (x, y) => Math.pow(x, y)
-};
-const trigMath = {
-    sin: (x) => Math.sin(x),
-    cos: (x) => Math.cos(x),
-    tan: (x) => Math.tan(x)
-};
