@@ -20,4 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     });
-});git add js/app.js
+});
+const scientificMath = {
+    sqrt: (x) => Math.sqrt(x),
+    pow: (x, y) => Math.pow(x, y)
+};
